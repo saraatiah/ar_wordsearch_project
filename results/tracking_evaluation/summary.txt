@@ -1,0 +1,43 @@
+T4 tracking evaluation (synthetic 1280x720 scenes, 12x12 letters)
+
+experiment                setting      letters  tracked  detect  err px     ms    p95
+static                    100 frames      100%     100%    4.0%    0.50     58    233
+cell_size_px              30              100%     100%   22.2%    0.37
+cell_size_px              24               96%     100%   22.2%    1.31
+cell_size_px              20               97%     100%   22.2%    0.25
+cell_size_px              18               92%     100%   22.2%    1.09
+cell_size_px              16               94%     100%   22.2%    0.22
+cell_size_px              14               80%     100%   22.2%    0.95
+cell_size_px              12               70%     100%   22.2%    0.46
+cell_size_px              10                0%       0%   66.7%    0.28
+tilt_deg_x                20               98%     100%   22.2%    2.07
+tilt_deg_x                30              100%     100%   22.2%    0.52
+tilt_deg_x                40               97%     100%   22.2%    0.54
+tilt_deg_x                45               98%     100%   22.2%    0.47
+tilt_deg_x                50               94%     100%   22.2%    1.99
+tilt_deg_x                55               92%     100%   22.2%    3.34
+tilt_deg_x                60                0%       0%  100.0%     nan
+tilt_deg_x                65                0%       0%  100.0%   43.01
+tilt_deg_x                70                0%       0%  100.0%     nan
+tilt_deg_y                20               99%     100%   22.2%    0.43
+tilt_deg_y                30               99%     100%   22.2%    0.43
+tilt_deg_y                40               97%     100%   22.2%    0.64
+tilt_deg_y                45               99%     100%   22.2%    0.39
+tilt_deg_y                50               99%     100%   22.2%    0.62
+tilt_deg_y                55               47%     100%   88.9%   27.01
+tilt_deg_y                60                0%       0%  100.0%   23.35
+tilt_deg_y                65                0%       0%  100.0%   20.59
+tilt_deg_y                70                0%       0%  100.0%     nan
+light_and_shadow_moving   0.0             100%     100%    5.6%    0.45
+light_and_shadow_moving   0.3             100%     100%    5.6%    0.46
+light_and_shadow_moving   0.5             100%     100%    5.6%    0.46
+light_and_shadow_moving   0.7             100%     100%    5.6%    0.47
+hand_moving               0.1             100%     100%    5.6%    0.46
+hand_moving               0.25            100%     100%    5.6%    0.45
+hand_moving               0.35            100%     100%    5.6%    0.50
+
+Each row is the worst of three papers. ms: median time per frame, T1 to T4.
+
+Smallest cell read correctly: 20 px
+Largest tilt read correctly: 45 deg (top-bottom), 50 deg (left-right)
+('Correctly' means at least 95% of the letters for every seed.)

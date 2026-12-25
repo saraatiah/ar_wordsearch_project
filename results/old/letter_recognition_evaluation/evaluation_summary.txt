@@ -1,0 +1,38 @@
+Letter recognition evaluation summary
+Ground Truth target-word warnings:
+  - Target word not found in Ground Truth grid: ROBOT
+Failed images (no grid quad): 26
+  - 02:snapshot_20261222_195234_400718.jpg:otsu_threshold:grid_not_detected
+  - 03:snapshot_20261222_195238_612092.jpg:bilateral_denoise:grid_not_detected
+  - 03:snapshot_20261222_195238_612092.jpg:median_denoise:grid_not_detected
+  - 03:snapshot_20261222_195238_612092.jpg:original_grayscale:grid_not_detected
+  - 03:snapshot_20261222_195238_612092.jpg:otsu_threshold:grid_not_detected
+  - 06:snapshot_20261222_195407_619038.jpg:adaptive_gaussian_threshold:grid_not_detected
+  - 06:snapshot_20261222_195407_619038.jpg:adaptive_mean_threshold:grid_not_detected
+  - 06:snapshot_20261222_195407_619038.jpg:bilateral_denoise:grid_not_detected
+  - 06:snapshot_20261222_195407_619038.jpg:gaussian_denoise:grid_not_detected
+  - 06:snapshot_20261222_195407_619038.jpg:median_denoise:grid_not_detected
+  - 06:snapshot_20261222_195407_619038.jpg:original_grayscale:grid_not_detected
+  - 06:snapshot_20261222_195407_619038.jpg:otsu_threshold:grid_not_detected
+  - 08:snapshot_20261222_195535_554298.jpg:otsu_threshold:grid_not_detected
+  - 09:snapshot_20261222_195638_433998.jpg:adaptive_gaussian_threshold:grid_not_detected
+  - 09:snapshot_20261222_195638_433998.jpg:adaptive_mean_threshold:grid_not_detected
+  - 09:snapshot_20261222_195638_433998.jpg:bilateral_denoise:grid_not_detected
+  - 09:snapshot_20261222_195638_433998.jpg:gaussian_denoise:grid_not_detected
+  - 09:snapshot_20261222_195638_433998.jpg:median_denoise:grid_not_detected
+  - 09:snapshot_20261222_195638_433998.jpg:original_grayscale:grid_not_detected
+  - 09:snapshot_20261222_195638_433998.jpg:otsu_threshold:grid_not_detected
+  - 10:snapshot_20261222_195648_052242.jpg:adaptive_gaussian_threshold:grid_not_detected
+  - 10:snapshot_20261222_195648_052242.jpg:adaptive_mean_threshold:grid_not_detected
+  - 10:snapshot_20261222_195648_052242.jpg:bilateral_denoise:grid_not_detected
+  - 10:snapshot_20261222_195648_052242.jpg:gaussian_denoise:grid_not_detected
+  - 10:snapshot_20261222_195648_052242.jpg:median_denoise:grid_not_detected
+  - 10:snapshot_20261222_195648_052242.jpg:original_grayscale:grid_not_detected
+Total failed cells (all runs): 5990
+original_grayscale: avg cell accuracy 4.448%, avg time 155.516 ms, avg word recall 0.000%
+gaussian_denoise: avg cell accuracy 5.678%, avg time 181.306 ms, avg word recall 0.000%
+median_denoise: avg cell accuracy 3.756%, avg time 160.402 ms, avg word recall 0.000%
+bilateral_denoise: avg cell accuracy 4.569%, avg time 169.988 ms, avg word recall 0.000%
+otsu_threshold: avg cell accuracy 0.000%, avg time 121.327 ms, avg word recall 0.000%
+adaptive_gaussian_threshold: avg cell accuracy 0.000%, avg time 205.939 ms, avg word recall 0.000%
+adaptive_mean_threshold: avg cell accuracy 0.000%, avg time 211.095 ms, avg word recall 0.000%

@@ -1,0 +1,21 @@
+image_id,filename,crop_method,detection_status,h_reliable,h_missing,h_uncertain,v_reliable,v_missing,v_uncertain,n_valid_cells,alignment_status,mean_h_align_px,mean_v_align_px,max_align_px,mean_align_pct_cell,runtime_ms,used_fallback,reason
+01,snapshot_20261222_195214_973408.jpg,equal_spacing,SUCCESS,11,0,9,11,0,4,100,INCONCLUSIVE,,16.909,24.000,33.818,1.327,False,equal_spacing_baseline
+01,snapshot_20261222_195214_973408.jpg,printed_boundaries,SUCCESS,11,0,9,11,0,4,100,INCONCLUSIVE,,6.000,9.000,12.121,107.334,False,100_printed_boundary_crops
+02,snapshot_20261222_195234_400718.jpg,equal_spacing,SUCCESS,11,0,9,11,0,6,100,INCONCLUSIVE,,18.500,23.500,37.000,1.500,False,equal_spacing_baseline
+02,snapshot_20261222_195234_400718.jpg,printed_boundaries,SUCCESS,11,0,9,11,0,6,100,INCONCLUSIVE,,8.682,21.500,17.539,234.045,False,100_printed_boundary_crops
+03,snapshot_20261222_195238_612092.jpg,equal_spacing,SUCCESS,11,0,9,11,0,7,100,INCONCLUSIVE,,15.955,22.000,31.909,3.010,False,equal_spacing_baseline
+03,snapshot_20261222_195238_612092.jpg,printed_boundaries,SUCCESS,11,0,9,11,0,7,100,INCONCLUSIVE,,6.795,9.250,14.231,245.617,False,100_printed_boundary_crops
+04,snapshot_20261222_195303_410742.jpg,equal_spacing,SUCCESS,11,0,8,11,0,3,100,INCONCLUSIVE,,16.682,22.500,33.364,1.973,False,equal_spacing_baseline
+04,snapshot_20261222_195303_410742.jpg,printed_boundaries,SUCCESS,11,0,8,11,0,3,100,INCONCLUSIVE,,6.386,8.500,13.305,222.392,False,100_printed_boundary_crops
+05,snapshot_20261222_195313_234699.jpg,equal_spacing,SUCCESS,11,0,8,11,0,7,100,INCONCLUSIVE,,15.273,22.500,30.545,1.549,False,equal_spacing_baseline
+05,snapshot_20261222_195313_234699.jpg,printed_boundaries,SUCCESS,11,0,8,11,0,7,100,INCONCLUSIVE,,6.841,9.000,14.252,193.991,False,100_printed_boundary_crops
+06,snapshot_20261222_195407_619038.jpg,equal_spacing,INCONCLUSIVE,11,0,5,2,9,16,100,INCONCLUSIVE,,23.812,25.000,47.625,2.161,False,equal_spacing_baseline
+06,snapshot_20261222_195407_619038.jpg,printed_boundaries,INCONCLUSIVE,11,0,5,2,9,16,0,INCONCLUSIVE,,,,,227.354,False,vertical:insufficient_reliable_boundaries (2/11; missing=9)
+07,snapshot_20261222_195454_082009.jpg,equal_spacing,SUCCESS,11,0,9,11,0,5,100,INCONCLUSIVE,,17.568,24.000,35.136,5.040,False,equal_spacing_baseline
+07,snapshot_20261222_195454_082009.jpg,printed_boundaries,SUCCESS,11,0,9,11,0,5,100,INCONCLUSIVE,,6.409,9.000,13.283,217.931,False,100_printed_boundary_crops
+08,snapshot_20261222_195535_554298.jpg,equal_spacing,SUCCESS,11,0,9,11,0,7,100,INCONCLUSIVE,,18.364,23.000,36.727,1.271,False,equal_spacing_baseline
+08,snapshot_20261222_195535_554298.jpg,printed_boundaries,SUCCESS,11,0,9,11,0,7,100,INCONCLUSIVE,,7.318,10.000,15.089,131.059,False,100_printed_boundary_crops
+09,snapshot_20261222_195638_433998.jpg,equal_spacing,SUCCESS,11,0,7,11,0,10,100,INCONCLUSIVE,21.200,,24.000,42.400,1.106,False,equal_spacing_baseline
+09,snapshot_20261222_195638_433998.jpg,printed_boundaries,SUCCESS,11,0,7,11,0,10,100,INCONCLUSIVE,8.150,,19.500,16.300,112.238,False,100_printed_boundary_crops
+10,snapshot_20261222_195648_052242.jpg,equal_spacing,INCONCLUSIVE,2,9,15,11,0,7,100,INCONCLUSIVE,20.250,,24.500,40.500,0.956,False,equal_spacing_baseline
+10,snapshot_20261222_195648_052242.jpg,printed_boundaries,INCONCLUSIVE,2,9,15,11,0,7,0,INCONCLUSIVE,,,,,124.514,False,horizontal:insufficient_reliable_boundaries (2/11; missing=9)

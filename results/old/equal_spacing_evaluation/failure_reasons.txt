@@ -1,0 +1,5 @@
+snapshot 05 inner_frame_equal_spacing: FAIL — residual_curvature max_bow=84.2% of cell (limit 20%)
+snapshot 06 inner_frame_equal_spacing: FAIL — residual_curvature max_bow=25.0% of cell (limit 20%)
+snapshot 06 previous_printed_boundaries: INCONCLUSIVE — INCONCLUSIVE:vertical:insufficient_reliable_boundaries (2/11; missing=9)
+snapshot 10 inner_frame_equal_spacing: FAIL — too_many_multi_letter_crops (21/100)
+snapshot 10 previous_printed_boundaries: INCONCLUSIVE — INCONCLUSIVE:horizontal:insufficient_reliable_boundaries (2/11; missing=9)

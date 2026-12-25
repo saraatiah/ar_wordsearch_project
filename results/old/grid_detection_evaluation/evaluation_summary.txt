@@ -1,0 +1,22 @@
+Grid detection evaluation summary
+Images evaluated: 10
+Old detector successes: 6/10
+New detector successes: 10/10
+
+Per-image results:
+  01 snapshot_20261222_195214_973408.jpg: old=PASS (15.4 ms, ok), new=PASS (548.9 ms, ok, cells=100)
+  02 snapshot_20261222_195234_400718.jpg: old=PASS (6.3 ms, ok), new=PASS (693.6 ms, ok, cells=100)
+  03 snapshot_20261222_195238_612092.jpg: old=FAIL (4.1 ms, no_quad), new=PASS (914.8 ms, ok, cells=100)
+  04 snapshot_20261222_195303_410742.jpg: old=PASS (7.7 ms, ok), new=PASS (622.4 ms, ok, cells=100)
+  05 snapshot_20261222_195313_234699.jpg: old=PASS (7.9 ms, ok), new=PASS (506.9 ms, ok, cells=100)
+  06 snapshot_20261222_195407_619038.jpg: old=FAIL (4.0 ms, no_quad), new=PASS (377.8 ms, ok, cells=100)
+  07 snapshot_20261222_195454_082009.jpg: old=PASS (9.2 ms, ok), new=PASS (818.8 ms, ok, cells=100)
+  08 snapshot_20261222_195535_554298.jpg: old=PASS (10.7 ms, ok), new=PASS (613.1 ms, ok, cells=100)
+  09 snapshot_20261222_195638_433998.jpg: old=FAIL (4.6 ms, no_quad), new=PASS (335.6 ms, ok, cells=100)
+  10 snapshot_20261222_195648_052242.jpg: old=FAIL (6.9 ms, no_quad), new=PASS (460.3 ms, ok, cells=100)
+
+Remaining new-detector failures: 0
+
+Success requires a valid inner-grid quadrilateral, a successful
+perspective warp, and exactly 100 non-empty cell crops.
+The detector uses image evidence only (no Ground Truth letters).

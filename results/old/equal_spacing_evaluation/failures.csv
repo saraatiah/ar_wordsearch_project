@@ -1,0 +1,6 @@
+image_id,filename,source,method,status,reason
+05,snapshot_20261222_195313_234699.jpg,snapshot,inner_frame_equal_spacing,FAIL,residual_curvature max_bow=84.2% of cell (limit 20%)
+06,snapshot_20261222_195407_619038.jpg,snapshot,inner_frame_equal_spacing,FAIL,residual_curvature max_bow=25.0% of cell (limit 20%)
+06,snapshot_20261222_195407_619038.jpg,snapshot,previous_printed_boundaries,INCONCLUSIVE,INCONCLUSIVE:vertical:insufficient_reliable_boundaries (2/11; missing=9)
+10,snapshot_20261222_195648_052242.jpg,snapshot,inner_frame_equal_spacing,FAIL,too_many_multi_letter_crops (21/100)
+10,snapshot_20261222_195648_052242.jpg,snapshot,previous_printed_boundaries,INCONCLUSIVE,INCONCLUSIVE:horizontal:insufficient_reliable_boundaries (2/11; missing=9)

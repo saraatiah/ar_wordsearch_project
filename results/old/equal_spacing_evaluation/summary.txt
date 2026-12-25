@@ -1,0 +1,131 @@
+Inner-frame equal-spacing cell extraction evaluation
+Rows: 32
+
+Methods:
+  inner_frame_equal_spacing — new primary pipeline (inner frame + equal 10x10)
+  previous_equal_spacing — linspace split of existing warped grids (includes frame)
+  previous_printed_boundaries — printed-line crops (comparison only)
+
+Quality uses connected components, not OCR. Dark pixels are not a PASS.
+Curvature: homography cannot fully correct non-planar paper bow.
+A PASS is not forced when curvature is unmeasurable.
+
+inner_frame_equal_spacing:
+  n=12 SUCCESS/PASS=9 FAIL=3 INCONCLUSIVE=0
+  100 valid cells: 12/12
+  mean crop: 38.0x38.0px
+  mean emptyish=0.0  clipped=19.2  multi=4.7  ink=0.181
+  mean runtime: 973.1 ms
+
+previous_equal_spacing:
+  n=10 SUCCESS/PASS=10 FAIL=0 INCONCLUSIVE=0
+  100 valid cells: 10/10
+  mean crop: 38.0x38.0px
+  mean emptyish=0.0  clipped=40.3  multi=5.6  ink=0.177
+  mean runtime: 1.6 ms
+
+previous_printed_boundaries:
+  n=10 SUCCESS/PASS=8 FAIL=0 INCONCLUSIVE=2
+  100 valid cells: 8/10
+  mean crop: 24.1x25.6px
+  mean emptyish=0.4  clipped=64.9  multi=15.3  ink=0.194
+  mean runtime: 168.7 ms
+
+Per-image results:
+  digital sample example_1.png:
+    inner_frame_equal_spacing: status=SUCCESS cells=100 crop=38.0x38.0 emptyish=0 clip=0 multi=0 ink=0.160 curv=PASS 1011.0ms
+      inner_frame_equal_spacing
+  digital synth 01_straight.png:
+    inner_frame_equal_spacing: status=SUCCESS cells=100 crop=38.0x38.0 emptyish=0 clip=0 multi=0 ink=0.169 curv=PASS 1226.1ms
+      inner_frame_equal_spacing
+  snapshot 01 snapshot_20261222_195214_973408.jpg:
+    inner_frame_equal_spacing: status=SUCCESS cells=100 crop=38.0x38.0 emptyish=0 clip=3 multi=0 ink=0.175 curv=PASS 1205.5ms
+      inner_frame_equal_spacing
+    previous_equal_spacing: status=SUCCESS cells=100 crop=38.0x38.0 emptyish=0 clip=25 multi=0 ink=0.168 curv=- 1.7ms
+      previous_equal_spacing_on_existing_warp
+    previous_printed_boundaries: status=SUCCESS cells=100 crop=29.7x35.2 emptyish=0 clip=75 multi=20 ink=0.224 curv=- 191.0ms
+      SUCCESS:100_printed_boundary_crops
+  snapshot 02 snapshot_20261222_195234_400718.jpg:
+    inner_frame_equal_spacing: status=SUCCESS cells=100 crop=38.0x38.0 emptyish=0 clip=6 multi=0 ink=0.187 curv=PASS 1140.9ms
+      inner_frame_equal_spacing
+    previous_equal_spacing: status=SUCCESS cells=100 crop=38.0x38.0 emptyish=0 clip=23 multi=0 ink=0.189 curv=- 1.6ms
+      previous_equal_spacing_on_existing_warp
+    previous_printed_boundaries: status=SUCCESS cells=100 crop=28.9x34.9 emptyish=0 clip=76 multi=16 ink=0.234 curv=- 162.9ms
+      SUCCESS:100_printed_boundary_crops
+  snapshot 03 snapshot_20261222_195238_612092.jpg:
+    inner_frame_equal_spacing: status=SUCCESS cells=100 crop=38.0x38.0 emptyish=0 clip=1 multi=0 ink=0.196 curv=PASS 1051.0ms
+      inner_frame_equal_spacing
+    previous_equal_spacing: status=SUCCESS cells=100 crop=38.0x38.0 emptyish=0 clip=56 multi=5 ink=0.208 curv=- 1.5ms
+      previous_equal_spacing_on_existing_warp
+    previous_printed_boundaries: status=SUCCESS cells=100 crop=27.6x34.6 emptyish=0 clip=82 multi=25 ink=0.229 curv=- 147.8ms
+      SUCCESS:100_printed_boundary_crops
+  snapshot 04 snapshot_20261222_195303_410742.jpg:
+    inner_frame_equal_spacing: status=SUCCESS cells=100 crop=38.0x38.0 emptyish=0 clip=17 multi=1 ink=0.164 curv=PASS 1141.3ms
+      inner_frame_equal_spacing
+    previous_equal_spacing: status=SUCCESS cells=100 crop=38.0x38.0 emptyish=0 clip=60 multi=11 ink=0.147 curv=- 2.1ms
+      previous_equal_spacing_on_existing_warp
+    previous_printed_boundaries: status=SUCCESS cells=100 crop=29.5x27.0 emptyish=0 clip=84 multi=24 ink=0.287 curv=- 236.9ms
+      SUCCESS:100_printed_boundary_crops
+  snapshot 05 snapshot_20261222_195313_234699.jpg:
+    inner_frame_equal_spacing: status=FAIL cells=100 crop=38.0x38.0 emptyish=0 clip=52 multi=14 ink=0.144 curv=FAIL 956.3ms
+      residual_curvature max_bow=84.2% of cell (limit 20%)
+    previous_equal_spacing: status=SUCCESS cells=100 crop=38.0x38.0 emptyish=0 clip=69 multi=14 ink=0.158 curv=- 1.2ms
+      previous_equal_spacing_on_existing_warp
+    previous_printed_boundaries: status=SUCCESS cells=100 crop=30.4x25.9 emptyish=4 clip=76 multi=19 ink=0.238 curv=- 158.7ms
+      SUCCESS:100_printed_boundary_crops
+  snapshot 06 snapshot_20261222_195407_619038.jpg:
+    inner_frame_equal_spacing: status=FAIL cells=100 crop=38.0x38.0 emptyish=0 clip=79 multi=20 ink=0.156 curv=FAIL 702.2ms
+      residual_curvature max_bow=25.0% of cell (limit 20%)
+    previous_equal_spacing: status=SUCCESS cells=100 crop=38.0x38.0 emptyish=0 clip=69 multi=21 ink=0.171 curv=- 1.9ms
+      previous_equal_spacing_on_existing_warp
+    previous_printed_boundaries: status=INCONCLUSIVE cells=0 crop=0.0x0.0 emptyish=0 clip=0 multi=0 ink=0.000 curv=- 128.8ms
+      INCONCLUSIVE:vertical:insufficient_reliable_boundaries (2/11; missing=9)
+  snapshot 07 snapshot_20261222_195454_082009.jpg:
+    inner_frame_equal_spacing: status=SUCCESS cells=100 crop=38.0x38.0 emptyish=0 clip=1 multi=0 ink=0.193 curv=PASS 922.7ms
+      inner_frame_equal_spacing
+    previous_equal_spacing: status=SUCCESS cells=100 crop=38.0x38.0 emptyish=0 clip=29 multi=1 ink=0.183 curv=- 1.2ms
+      previous_equal_spacing_on_existing_warp
+    previous_printed_boundaries: status=SUCCESS cells=100 crop=29.9x33.5 emptyish=0 clip=85 multi=12 ink=0.201 curv=- 148.4ms
+      SUCCESS:100_printed_boundary_crops
+  snapshot 08 snapshot_20261222_195535_554298.jpg:
+    inner_frame_equal_spacing: status=SUCCESS cells=100 crop=38.0x38.0 emptyish=0 clip=0 multi=0 ink=0.193 curv=PASS 967.9ms
+      inner_frame_equal_spacing
+    previous_equal_spacing: status=SUCCESS cells=100 crop=38.0x38.0 emptyish=0 clip=24 multi=4 ink=0.199 curv=- 1.8ms
+      previous_equal_spacing_on_existing_warp
+    previous_printed_boundaries: status=SUCCESS cells=100 crop=30.3x35.8 emptyish=0 clip=83 multi=17 ink=0.279 curv=- 186.5ms
+      SUCCESS:100_printed_boundary_crops
+  snapshot 09 snapshot_20261222_195638_433998.jpg:
+    inner_frame_equal_spacing: status=SUCCESS cells=100 crop=38.0x38.0 emptyish=0 clip=13 multi=0 ink=0.190 curv=PASS 592.2ms
+      inner_frame_equal_spacing
+    previous_equal_spacing: status=SUCCESS cells=100 crop=38.0x38.0 emptyish=0 clip=10 multi=0 ink=0.187 curv=- 1.7ms
+      previous_equal_spacing_on_existing_warp
+    previous_printed_boundaries: status=SUCCESS cells=100 crop=34.6x29.2 emptyish=0 clip=88 multi=20 ink=0.250 curv=- 168.3ms
+      SUCCESS:100_printed_boundary_crops
+  snapshot 10 snapshot_20261222_195648_052242.jpg:
+    inner_frame_equal_spacing: status=FAIL cells=100 crop=38.0x38.0 emptyish=0 clip=58 multi=21 ink=0.238 curv=PASS 760.2ms
+      too_many_multi_letter_crops (21/100)
+    previous_equal_spacing: status=SUCCESS cells=100 crop=38.0x38.0 emptyish=0 clip=38 multi=0 ink=0.157 curv=- 1.2ms
+      previous_equal_spacing_on_existing_warp
+    previous_printed_boundaries: status=INCONCLUSIVE cells=0 crop=0.0x0.0 emptyish=0 clip=0 multi=0 ink=0.000 curv=- 157.9ms
+      INCONCLUSIVE:horizontal:insufficient_reliable_boundaries (2/11; missing=9)
+
+Comparison notes:
+- Larger crops are not automatically better. Corner cells that
+  contain black frame ink inflate ink fraction without preserving
+  a letter. The new method insets to the inner frame edge so the
+  first/last cells should be letter paper, not border ink.
+- Printed-line cropping looks for internal lines that are not
+  printed on this puzzle; incomplete detections stay INCONCLUSIVE.
+- Images 05/06 have strong paper curvature. Homography cannot
+  flatten that bow; equal spacing is reported unreliable when
+  measured bow exceeds 12–20% of a cell.
+
+Limitations:
+- No OCR was run. 100 crops are not OCR readiness.
+- Local nonlinear dewarp is not applied (identity hook only).
+- Letter-orientation (90/180) is not corrected; cells are geometric.
+- Previous evaluation folders were not modified.
+
+Aggregate inner-frame vs previous equal-spacing (same snapshot set):
+  clipped: new=19.2  previous=40.3
+  emptyish: new=0.0  previous=0.0

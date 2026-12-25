@@ -1,0 +1,11 @@
+image_id,filename,width,height,channels,readable,metadata_complete,validation_status
+01,snapshot_20261222_195214_973408.jpg,640,480,3,True,True,pass
+02,snapshot_20261222_195234_400718.jpg,640,480,3,True,True,pass
+03,snapshot_20261222_195238_612092.jpg,640,480,3,True,True,pass
+04,snapshot_20261222_195303_410742.jpg,640,480,3,True,True,pass
+05,snapshot_20261222_195313_234699.jpg,640,480,3,True,True,pass
+06,snapshot_20261222_195407_619038.jpg,640,480,3,True,True,pass
+07,snapshot_20261222_195454_082009.jpg,640,480,3,True,True,pass
+08,snapshot_20261222_195535_554298.jpg,640,480,3,True,True,pass
+09,snapshot_20261222_195638_433998.jpg,640,480,3,True,True,pass
+10,snapshot_20261222_195648_052242.jpg,640,480,3,True,True,pass

@@ -1,0 +1,19 @@
+source,true,read,confidence,margin,true_letter_rank,top3,shape
+snapshot_20261222_195407_619038.jpg,E,J,0.469,0.049,not in top 3,J:0.47 Q:0.42 N:0.38,holes=0 aspect=0.96
+snapshot_20261222_195407_619038.jpg,B,D,0.882,0.014,2,D:0.88 B:0.87 O:0.84,holes=0 aspect=0.98
+snapshot_20261222_195407_619038.jpg,B,D,0.935,0.012,2,D:0.93 B:0.92 O:0.92,holes=0 aspect=0.79
+snapshot_20261222_195638_433998.jpg,G,Q,0.923,0.015,2,Q:0.92 G:0.91 O:0.90,holes=1 aspect=1.33
+snapshot_20261222_195638_433998.jpg,L,M,0.301,0.016,not in top 3,M:0.30 H:0.28 D:0.28,holes=0 aspect=1.00
+consolab.ttf at 48 px,M,N,0.83,0.037,3,N:0.83 H:0.79 M:0.78,holes=0 aspect=0.78
+consolab.ttf at 48 px,W,N,0.835,0.037,2,N:0.84 W:0.80 H:0.79,holes=0 aspect=0.77
+consolab.ttf at 48 px,M,R,0.792,0.007,not in top 3,R:0.79 H:0.78 K:0.76,holes=0 aspect=0.76
+courbd.ttf at 48 px,R,P,0.789,0.004,2,P:0.79 R:0.79 B:0.78,holes=1 aspect=1.00
+courbd.ttf at 48 px,H,B,0.852,0.033,2,B:0.85 H:0.82 R:0.79,holes=0 aspect=0.90
+courbd.ttf at 48 px,K,X,0.756,0.02,2,X:0.76 K:0.74 E:0.68,holes=0 aspect=1.00
+courbd.ttf at 48 px,R,B,0.788,0.003,3,B:0.79 P:0.79 R:0.76,holes=1 aspect=1.03
+georgiab.ttf at 48 px,D,O,0.808,0.03,2,O:0.81 D:0.78 U:0.74,holes=1 aspect=1.08
+georgiab.ttf at 48 px,B,H,0.776,0.052,2,H:0.78 B:0.72 N:0.70,holes=2 aspect=0.95
+georgiab.ttf at 48 px,P,F,0.799,0.001,2,F:0.80 P:0.80 E:0.71,holes=1 aspect=0.92
+timesbd.ttf at 48 px,U,L,0.83,0.038,2,L:0.83 U:0.79 C:0.71,holes=0 aspect=0.89
+consolab.ttf at 32 px,M,H,0.816,0.007,not in top 3,H:0.82 R:0.81 N:0.79,holes=0 aspect=0.76
+timesbd.ttf at 32 px,G,C,0.776,0.001,2,C:0.78 G:0.78 O:0.71,holes=0 aspect=0.97

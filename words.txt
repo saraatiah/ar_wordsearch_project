@@ -1,0 +1,11 @@
+﻿# Puzzle word list (9). Eight words appear in the 10x10 grid.
+# ROBOT is printed below the puzzle but is not hidden in the grid.
+CAMERA
+PIXEL
+KERNEL
+FILTER
+CORNER
+VISION
+MATRIX
+EDGE
+ROBOT

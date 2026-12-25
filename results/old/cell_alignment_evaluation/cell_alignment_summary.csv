@@ -1,0 +1,11 @@
+image_id,filename,warped_width,warped_height,status,h_detected,h_reliable,h_mean_abs_dev_px,h_max_dev_px,h_mean_dev_pct_cell,h_status,v_detected,v_reliable,v_mean_abs_dev_px,v_max_dev_px,v_mean_dev_pct_cell,v_status,cell_count,nonempty_cells,cells_with_reliable_bounds,reason
+01,snapshot_20261222_195214_973408.jpg,500,500,INCONCLUSIVE,2,2,,,,INCONCLUSIVE,12,11,16.909,24.000,33.818,FAIL,100,100,0,horizontal:insufficient_line_evidence (2/11 matched)
+02,snapshot_20261222_195234_400718.jpg,500,500,INCONCLUSIVE,2,2,,,,INCONCLUSIVE,11,10,18.500,23.500,37.000,FAIL,100,100,0,horizontal:insufficient_line_evidence (2/11 matched)
+03,snapshot_20261222_195238_612092.jpg,500,500,INCONCLUSIVE,5,5,,,,INCONCLUSIVE,12,11,15.955,22.000,31.909,FAIL,100,100,20,horizontal:insufficient_line_evidence (5/11 matched)
+04,snapshot_20261222_195303_410742.jpg,500,500,INCONCLUSIVE,2,2,,,,INCONCLUSIVE,12,11,16.682,22.500,33.364,FAIL,100,100,0,horizontal:insufficient_line_evidence (2/11 matched)
+05,snapshot_20261222_195313_234699.jpg,500,500,INCONCLUSIVE,3,3,,,,INCONCLUSIVE,12,11,15.273,22.500,30.545,FAIL,100,100,10,horizontal:insufficient_line_evidence (3/11 matched)
+06,snapshot_20261222_195407_619038.jpg,500,500,INCONCLUSIVE,2,2,,,,INCONCLUSIVE,10,8,23.812,25.000,47.625,FAIL,100,100,6,horizontal:insufficient_line_evidence (2/11 matched)
+07,snapshot_20261222_195454_082009.jpg,500,500,INCONCLUSIVE,3,3,,,,INCONCLUSIVE,12,11,17.568,24.000,35.136,FAIL,100,100,10,horizontal:insufficient_line_evidence (3/11 matched)
+08,snapshot_20261222_195535_554298.jpg,500,500,INCONCLUSIVE,3,3,,,,INCONCLUSIVE,12,11,18.364,23.000,36.727,FAIL,100,100,10,horizontal:insufficient_line_evidence (3/11 matched)
+09,snapshot_20261222_195638_433998.jpg,500,500,INCONCLUSIVE,10,10,21.200,24.000,42.400,FAIL,3,3,,,,INCONCLUSIVE,100,100,9,vertical:insufficient_line_evidence (3/11 matched)
+10,snapshot_20261222_195648_052242.jpg,500,500,INCONCLUSIVE,10,10,20.250,24.500,40.500,FAIL,2,2,,,,INCONCLUSIVE,100,100,8,vertical:insufficient_line_evidence (2/11 matched)

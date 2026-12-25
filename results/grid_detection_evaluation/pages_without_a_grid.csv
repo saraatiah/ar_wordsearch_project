@@ -1,0 +1,25 @@
+page,wrongly_accepted,reason
+blank page,False,no_quadrilateral_candidates
+table top,False,no_quadrilateral_candidates
+random noise,False,no_quadrilateral_candidates
+text page,False,no_quadrilateral_candidates
+text page with a frame,False,no_periodic_candidate
+empty table,False,no_letters_in_cells
+blank page,False,no_quadrilateral_candidates
+table top,False,no_quadrilateral_candidates
+random noise,False,no_quadrilateral_candidates
+text page,False,no_quadrilateral_candidates
+text page with a frame,False,no_periodic_candidate
+empty table,False,validation_failed
+blank page,False,no_quadrilateral_candidates
+table top,False,no_quadrilateral_candidates
+random noise,False,no_quadrilateral_candidates
+text page,False,no_quadrilateral_candidates
+text page with a frame,False,no_periodic_candidate
+empty table,False,validation_failed
+blank page,False,no_quadrilateral_candidates
+table top,False,no_quadrilateral_candidates
+random noise,False,no_quadrilateral_candidates
+text page,False,no_quadrilateral_candidates
+text page with a frame,False,no_periodic_candidate
+empty table,False,validation_failed

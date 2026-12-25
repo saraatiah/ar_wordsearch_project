@@ -1,0 +1,39 @@
+T2 grid detection evaluation
+
+1. Rendered 1280x720 scenes, 8x8 to 16x16, any rotation, tilt, noise, uneven light
+
+Correct number of rows and columns: 54 of 54
+Corner error: median 0.29 px, largest 1.59 px
+Cell centre error (mean per grid): median 0.17 px, largest 0.57 px
+Detection time: median 74 ms
+
+2. The printed 10x10 sample: camera snapshots and prepared images
+
+image                                      size  cell px  bent  offset flat  offset  letters flat  letters
+snapshot_20261222_195214_973408.jpg       10x10     28.1    no         0.13    0.13          100%     100%
+snapshot_20261222_195234_400718.jpg       10x10     26.0   yes         0.13    0.03          100%     100%
+snapshot_20261222_195238_612092.jpg       10x10     19.7   yes         0.16    0.04          100%     100%
+snapshot_20261222_195303_410742.jpg       10x10     28.1   yes         0.36    0.08           96%     100%
+snapshot_20261222_195313_234699.jpg       10x10     26.8   yes         0.48    0.08           92%     100%
+snapshot_20261222_195407_619038.jpg       10x10     24.6   yes         0.50    0.12           84%      97%
+snapshot_20261222_195454_082009.jpg       10x10     26.4    no         0.13    0.13          100%     100%
+snapshot_20261222_195535_554298.jpg       10x10     29.2    no         0.09    0.09          100%     100%
+snapshot_20261222_195638_433998.jpg       10x10     19.7    no         0.09    0.09           98%      98%
+snapshot_20261222_195648_052242.jpg       10x10     27.4   yes         0.40    0.06           99%     100%
+01_straight.png                           10x10     36.7    no         0.11    0.11          100%     100%
+02_far.png                                10x10     19.4    no         0.12    0.12           99%      99%
+03_rot30.png                              10x10     34.1    no         0.03    0.03          100%     100%
+04_rot90.png                              10x10     30.2    no         0.11    0.11          100%     100%
+05_rot180.png                             10x10     30.2    no         0.11    0.11          100%     100%
+06_tilt_mild.png                          10x10     32.4    no         0.09    0.09          100%     100%
+07_tilt_strong.png                        10x10     29.4    no         0.09    0.09          100%     100%
+08_dim_shadow.png                         10x10     33.1    no         0.09    0.09          100%     100%
+09_motion_blur.png                        10x10     33.1    no         0.34    0.34            6%       6%
+10_noise.png                              10x10     32.8    no         0.03    0.03           99%      99%
+11_hand_occlusion.png                     10x10     34.6    no         0.49    0.49           77%      77%
+12_hard_combo.png                         10x10     23.3    no         0.23    0.23           19%      19%
+
+offset: largest distance between a letter and its cell centre, in cells.
+flat: with the homography alone, without the bent-paper correction.
+
+3. Pages without a grid: 0 of 24 wrongly accepted

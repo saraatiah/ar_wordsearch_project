@@ -1,0 +1,5 @@
+Condition,Method,Average Time (ms),Black Pixels (%)
+Original,Otsu,4.575,66.69
+Original,Adaptive,8.407,7.03
+Uneven_Lighting,Otsu,4.458,66.68
+Uneven_Lighting,Adaptive,12.253,6.06

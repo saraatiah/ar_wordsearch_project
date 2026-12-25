@@ -1,0 +1,11 @@
+image_id,filename,old_detection_success,new_detection_success,old_detection_time_ms,new_detection_time_ms,detected_width,detected_height,cell_count,failure_reason
+01,snapshot_20261222_195214_973408.jpg,True,True,15.370,548.926,296,300,100,
+02,snapshot_20261222_195234_400718.jpg,True,True,6.251,693.605,279,275,100,
+03,snapshot_20261222_195238_612092.jpg,False,True,4.119,914.833,217,226,100,
+04,snapshot_20261222_195303_410742.jpg,True,True,7.701,622.404,361,327,100,
+05,snapshot_20261222_195313_234699.jpg,True,True,7.870,506.868,332,304,100,
+06,snapshot_20261222_195407_619038.jpg,False,True,4.025,377.762,321,233,100,
+07,snapshot_20261222_195454_082009.jpg,True,True,9.191,818.841,278,279,100,
+08,snapshot_20261222_195535_554298.jpg,True,True,10.747,613.087,325,326,100,
+09,snapshot_20261222_195638_433998.jpg,False,True,4.625,335.596,279,279,100,
+10,snapshot_20261222_195648_052242.jpg,False,True,6.891,460.310,271,283,100,

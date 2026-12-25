@@ -1,0 +1,21 @@
+T5 projection evaluation (synthetic 1280x720 scenes, 12x12 letters, three papers)
+
+Reprojection error: distance in px between the drawn and the true grid corners.
+
+scene               drawn  median    p95    max  max, no smoothing
+still                100%    0.26   0.47   0.47               0.49
+moving slowly        100%    0.23   0.54   0.88               0.47
+moving fast          100%    0.23   0.47   0.66               0.47
+moving, blurred      100%    0.23   0.56   0.95               0.69
+moving, shadow       100%    0.23   0.58   0.85               0.49
+moving, hand         100%    0.24   0.56   0.87               0.48
+
+Shaking of a still paper: 0.003 px per frame, 0.020 px without smoothing
+Cells at least half under the hand that got no line: 98.0%
+Free cells hidden by mistake, hand scene: 0.00%
+Free cells hidden by mistake, other scenes: 0.00%
+Words found: 5 of 5 in the worst sequence
+
+Time per frame, T1 to T5 with the status bar: median 42 ms (24 FPS), p95 46 ms
+Part of it for the AR drawing: median 4.9 ms
+Without camera input and window display.

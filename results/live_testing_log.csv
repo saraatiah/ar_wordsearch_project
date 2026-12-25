@@ -1,0 +1,11 @@
+image_id,filename,angle_deg,distance_cm,lighting,orientation,notes
+01,snapshot_20261222_195214_973408.jpg,0,30,good,0,baseline
+02,snapshot_20261222_195234_400718.jpg,0,50,good,0,medium_distance
+03,snapshot_20261222_195238_612092.jpg,0,70,good,0,far_distance
+04,snapshot_20261222_195303_410742.jpg,15,50,good,0,slight_tilt
+05,snapshot_20261222_195313_234699.jpg,30,50,good,0,medium_tilt
+06,snapshot_20261222_195407_619038.jpg,45,50,good,0,large_tilt
+07,snapshot_20261222_195454_082009.jpg,0,50,low,0,low_light
+08,snapshot_20261222_195535_554298.jpg,0,50,high,0,bright_light
+09,snapshot_20261222_195638_433998.jpg,0,50,good,50,rotated_50
+10,snapshot_20261222_195648_052242.jpg,0,50,good,90,rotated_90

@@ -1,0 +1,54 @@
+Cell alignment evaluation summary
+Images evaluated: 10
+PASS: 0
+FAIL: 0
+INCONCLUSIVE: 10
+
+Documented thresholds (fractions of one cell):
+  match window: 50%
+  PASS mean |dev|: 12% (OCR crop margin_ratio=0.12)
+  PASS max |dev|: 25%
+  min reliable boundaries per axis: 8 of 11
+  max mean line bow: 20% of cell
+
+Ideal boundaries: linspace(0, N, 11) — the same equal-spacing edges
+used by split_grid_cells. Printed lines are estimated from Hough
+segments and long morphological runs. Letter strokes are not assumed
+to be grid lines.
+
+Horizontal (measurable images=2): mean |dev|=20.73px, max |dev|=24.50px
+Vertical (measurable images=8): mean |dev|=17.88px, max |dev|=25.00px
+No image had both axes measurable, so overall PASS/FAIL counts reflect INCONCLUSIVE evidence rather than proven alignment.
+
+Per-image results:
+  01 snapshot_20261222_195214_973408.jpg: INCONCLUSIVE (H INCONCLUSIVE det=2 rel=2 ; V FAIL det=12 rel=11 mean=33.8%)
+      horizontal:insufficient_line_evidence (2/11 matched)
+  02 snapshot_20261222_195234_400718.jpg: INCONCLUSIVE (H INCONCLUSIVE det=2 rel=2 ; V FAIL det=11 rel=10 mean=37.0%)
+      horizontal:insufficient_line_evidence (2/11 matched)
+  03 snapshot_20261222_195238_612092.jpg: INCONCLUSIVE (H INCONCLUSIVE det=5 rel=5 ; V FAIL det=12 rel=11 mean=31.9%)
+      horizontal:insufficient_line_evidence (5/11 matched)
+  04 snapshot_20261222_195303_410742.jpg: INCONCLUSIVE (H INCONCLUSIVE det=2 rel=2 ; V FAIL det=12 rel=11 mean=33.4%)
+      horizontal:insufficient_line_evidence (2/11 matched)
+  05 snapshot_20261222_195313_234699.jpg: INCONCLUSIVE (H INCONCLUSIVE det=3 rel=3 ; V FAIL det=12 rel=11 mean=30.5%)
+      horizontal:insufficient_line_evidence (3/11 matched)
+  06 snapshot_20261222_195407_619038.jpg: INCONCLUSIVE (H INCONCLUSIVE det=2 rel=2 ; V FAIL det=10 rel=8 mean=47.6%)
+      horizontal:insufficient_line_evidence (2/11 matched)
+  07 snapshot_20261222_195454_082009.jpg: INCONCLUSIVE (H INCONCLUSIVE det=3 rel=3 ; V FAIL det=12 rel=11 mean=35.1%)
+      horizontal:insufficient_line_evidence (3/11 matched)
+  08 snapshot_20261222_195535_554298.jpg: INCONCLUSIVE (H INCONCLUSIVE det=3 rel=3 ; V FAIL det=12 rel=11 mean=36.7%)
+      horizontal:insufficient_line_evidence (3/11 matched)
+  09 snapshot_20261222_195638_433998.jpg: INCONCLUSIVE (H FAIL det=10 rel=10 mean=42.4% ; V INCONCLUSIVE det=3 rel=3)
+      vertical:insufficient_line_evidence (3/11 matched)
+  10 snapshot_20261222_195648_052242.jpg: INCONCLUSIVE (H FAIL det=10 rel=10 mean=40.5% ; V INCONCLUSIVE det=2 rel=2)
+      vertical:insufficient_line_evidence (2/11 matched)
+
+Limitations:
+- Inner horizontal lines are often fragmented by letters and paper
+  curvature, so many images cannot support a 11-line H measurement.
+- Thick outer borders can produce a double edge (outer + inner),
+  which may leave an unmatched extra detection.
+- A homography cannot flatten curved paper; residual bow is reported
+  when Hough clusters are scattered.
+- Equal-spacing split is compared to printed lines; this is not OCR.
+- Evaluation reuses saved 500x500 warped grids; the detector is not
+  modified.
