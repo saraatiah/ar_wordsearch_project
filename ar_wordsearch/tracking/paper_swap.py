@@ -34,7 +34,8 @@ Decision table (after size policy and comparable-cell / blank gates)
   (T3 re-pick on the same warp vs rotate/mirror-equivalent other puzzle;
   the allowed inputs cannot distinguish them).
 - Score A high and Score B high or undefined → apply DIFFERENT
-  thresholds to Score A (0.35, or 0.50 in TRACK with validation OK).
+  thresholds to Score A (0.60, or 0.70 in TRACK with validation OK).
+- Score A high on a low-confidence (motion-blurred) read → UNCERTAIN.
 - Score A unavailable → UNCERTAIN, unless a valid non-transpose size
   mismatch independently establishes DIFFERENT.
 
@@ -86,14 +87,20 @@ class PaperIdentityConfig:
     # SAME is allowed only when Score A is strictly below this value.
     same_threshold: float = 0.15
     # DIFFERENT bar for Score A in LOST and in TRACK without validation OK.
-    different_threshold: float = 0.35
+    # Another puzzle disagrees on about 96% of the letters (1 in 26 agrees by
+    # chance). Blurred camera reads of the same paper disagreed on up to 54%.
+    different_threshold: float = 0.60
     # Stricter DIFFERENT bar while TRACK and Task 4 reports OK.
-    track_ok_different_threshold: float = 0.50
+    track_ok_different_threshold: float = 0.70
     # Floor on comparable A–Z cells before Hamming is trusted.
     min_comparable_cells: int = 8
     min_comparable_fraction: float = 0.25
     # Native blank fraction on the new recognition that vetoes DIFFERENT.
     blank_fraction_veto: float = 0.20
+    # A motion-blurred view of the same paper is read as random letters. Its
+    # median confidence was 0.80 on camera, against 0.94 and more for sharp
+    # reads, so below this value a read cannot call the paper different.
+    min_different_confidence: float = 0.85
 
     def __post_init__(self) -> None:
         if not (0.0 <= self.same_threshold <= 1.0):
@@ -114,6 +121,8 @@ class PaperIdentityConfig:
             raise ValueError("min_comparable_fraction must be in [0, 1]")
         if not (0.0 <= self.blank_fraction_veto <= 1.0):
             raise ValueError("blank_fraction_veto must be in [0, 1]")
+        if not (0.0 <= self.min_different_confidence <= 1.0):
+            raise ValueError("min_different_confidence must be in [0, 1]")
 
 
 @dataclass(frozen=True)
@@ -154,6 +163,7 @@ class _ParsedRecognition:
     mirrored: bool
     letters: np.ndarray
     blanks: np.ndarray
+    confidence: float  # median over the cells that hold a letter
 
 
 class PaperIdentity:
@@ -411,6 +421,18 @@ class PaperIdentity:
                     cols=new_cols,
                     tracking_valid=tracking_valid,
                 )
+            if parsed.confidence < self._config.min_different_confidence:
+                return _decision(
+                    IdentityLabel.UNCERTAIN,
+                    "low-confidence read",
+                    score_a=score_a,
+                    score_b=score_b,
+                    comparable_cells=comparable_a,
+                    blank_fraction=blank_fraction,
+                    rows=new_rows,
+                    cols=new_cols,
+                    tracking_valid=tracking_valid,
+                )
             return _decision(
                 IdentityLabel.DIFFERENT,
                 "different paper (score A)",
@@ -561,6 +583,7 @@ def _parse_recognition(
         return None, "malformed"
     letters = np.empty((rows, cols), dtype="<U1")
     blanks = np.zeros((rows, cols), dtype=bool)
+    confidences = np.zeros((rows, cols), dtype=float)
     for r in range(rows):
         row = readings[r]
         if not isinstance(row, list) or len(row) != cols:
@@ -572,6 +595,7 @@ def _parse_recognition(
             try:
                 letters[r, c] = str(cell.letter)
                 blanks[r, c] = bool(cell.blank)
+                confidences[r, c] = float(cell.confidence)
             except (AttributeError, TypeError, ValueError):
                 return None, "malformed"
     return (
@@ -582,6 +606,7 @@ def _parse_recognition(
             mirrored=mirrored,
             letters=letters,
             blanks=blanks,
+            confidence=0.0 if blanks.all() else float(np.median(confidences[~blanks])),
         ),
         "ok",
     )

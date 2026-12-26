@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Dict, List, Optional, Tuple
 
 import cv2
@@ -35,6 +35,16 @@ _FLAT_OFFSET = 0.12
 # A real sheet bends smoothly: what the bend leaves unexplained must be small.
 _MAX_BEND_RMS = 0.06
 _BEND_OUTLIER = 0.2
+# A tracked bend is measured again only from nearly all letters, because under a
+# hand it would be a guess. Measured: bending paper shows at least 99% of them,
+# and a hand that caused a wrong bend left at most 96%. A quick bend can move
+# some letters out of reach, but then many others have moved too (17%, against
+# at most 4% with a hand), and fewer letters are enough.
+_REBEND_LETTERS = 0.97
+_MIN_REBEND_LETTERS = 0.85
+_REBEND_MOVED = 0.10
+# A letter belongs to a cell when it is this close to the expected centre.
+_REBEND_REACH = 0.45
 # Letters are searched this far around a detected frame, relative to its size.
 _SEARCH_GROWTH = 1.25
 # Cells of a framed grid that must hold a separate letter. Measured: at least 78%
@@ -417,6 +427,49 @@ class GridDetector:
             confidence=float(analysis["score"]),
             coverage=coverage,
         )
+
+
+def refit_bend(grid: GridResult, gray: np.ndarray) -> GridResult:
+    """``grid`` with the bend the paper has in ``gray``, at an unchanged homography.
+
+    A sheet held by hand keeps bending, and a homography cannot follow that: the
+    letters would drift out of their cells. Returns ``grid`` itself when the
+    letters still sit in their cells, or when too few of them are seen.
+    """
+    rows, cols, cs = grid.rows, grid.cols, grid.cell_size
+    letters = find_letters(gray, grid.outer_corners)
+    if len(letters) < _MIN_REBEND_LETTERS * rows * cols:
+        return grid
+    seen = _in_cells(letters[:, :2], grid.H, cs)
+    centers = np.stack(np.meshgrid(np.arange(cols), np.arange(rows)), axis=-1).reshape(-1, 2) + 0.5
+    old = np.zeros_like(centers) if grid.bend is None else bend_offsets(grid.bend, centers, rows, cols)
+    # The nearest letter of every cell, measured from where it is expected.
+    miss = np.linalg.norm(seen[None] - (centers + old)[:, None], axis=2)
+    nearest = miss.argmin(axis=1)
+    keep = miss[np.arange(len(centers)), nearest] < _REBEND_REACH
+    offsets = seen[nearest] - centers
+    for _ in range(2):
+        if keep.mean() < _MIN_REBEND_LETTERS:
+            return grid
+        bend = fit_bend(centers[keep], offsets[keep], rows, cols)
+        new = bend_offsets(bend, centers, rows, cols)
+        left = np.linalg.norm(offsets - new, axis=1)
+        rms = np.sqrt((left[keep] ** 2).mean())
+        keep &= left < _BEND_OUTLIER
+    # Only letters that are seen can show that the paper bent. Under a hand the
+    # new bend is a guess, and a guess must not start an update.
+    moved = np.linalg.norm(new - old, axis=1)[keep]
+    if rms > _MAX_BEND_RMS or moved.max() <= _FLAT_OFFSET:
+        return grid
+    displaced = np.linalg.norm(offsets - old, axis=1)[keep] > _FLAT_OFFSET
+    if keep.mean() < _REBEND_LETTERS and displaced.mean() < _REBEND_MOVED:
+        return grid
+    return replace(
+        grid,
+        bend=bend,
+        warped=warp_bent(gray, grid.H_inv, bend, rows, cols, cs),
+        centers=cell_centers(grid.H_inv, rows, cols, cs, bend),
+    )
 
 
 def detect_grid(gray: np.ndarray, small_gray: Optional[np.ndarray] = None, **kwargs) -> Optional[GridResult]:

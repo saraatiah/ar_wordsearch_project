@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 
 from ar_wordsearch.grid.curvature import warp_bent
-from ar_wordsearch.grid.detection import GridDetector
+from ar_wordsearch.grid.detection import GridDetector, refit_bend
 from ar_wordsearch.grid.letter_lattice import find_lattice
 from ar_wordsearch.preprocessing import preprocess_image
 from ar_wordsearch.recognition.letter_reader import LetterReader
@@ -148,3 +148,42 @@ def test_bent_paper_is_tracked_with_its_bend():
             assert result.grid.bend is not None
             now = cv2.transform(centers.reshape(1, -1, 2).astype(np.float64), m).reshape(10, 10, 2)
             assert centers_error(result.grid.centers, now)[1] < 0.15 * truth["cell_px"]
+
+
+def test_tracking_follows_a_changing_bend():
+    frame, truth = render_scene(n=10, seed=3, scale=0.8)
+    tracker = Tracker(GridDetector(), _reader())
+    for i in range(35):
+        sag = 0.8 * truth["cell_px"] * np.clip((i - 5) / 20, 0, 1)
+        view, centers = _bend_down(frame, truth["centers"], sag)
+        prepared = preprocess_image(view)
+        result = tracker.update(prepared["gray_enhanced"], prepared["small_gray"], True)
+        if i >= 5:
+            assert result.state is TrackingState.TRACK, result.reason
+            assert centers_error(result.grid.centers, centers)[1] < 0.2 * truth["cell_px"]
+
+
+def test_bend_is_kept_when_the_letters_are_in_place_or_covered():
+    frame, truth = render_scene(n=10, seed=3, scale=0.8)
+    gray = preprocess_image(frame)["gray_enhanced"]
+    grid = _detect(frame)
+    assert refit_bend(grid, gray) is grid
+    bent, centers = _bend_down(frame, truth["centers"], 0.4 * truth["cell_px"])
+    assert refit_bend(grid, preprocess_image(bent)["gray_enhanced"]).bend is not None
+    a, b = np.int32(centers[0, 0]) - 20, np.int32(centers[9, 2]) + 20
+    cv2.rectangle(bent, a.tolist(), b.tolist(), (110, 140, 190), -1)
+    assert refit_bend(grid, preprocess_image(bent)["gray_enhanced"]) is grid
+
+
+def test_hand_over_flat_paper_does_not_bend_it():
+    frame, truth = render_scene(n=12, seed=0, scale=0.8)
+    grid = _detect(frame)
+    tl, tr, br, bl = truth["inner_quad"]
+    rng = np.random.default_rng(0)
+    for cover in np.linspace(0.02, 0.14, 13):
+        area = np.array([tl, tl + cover * (tr - tl), bl + cover * (br - bl), bl])
+        mask = cv2.fillConvexPoly(np.zeros(frame.shape[:2], np.uint8), np.int32(area), 255) > 0
+        skin = cv2.GaussianBlur(rng.normal(0, 1, frame.shape), (0, 0), 3) * 280 + (110, 140, 190)
+        view = frame.copy()
+        view[mask] = np.clip(skin, 0, 255).astype(np.uint8)[mask]
+        assert refit_bend(grid, preprocess_image(view)["gray_enhanced"]) is grid, cover

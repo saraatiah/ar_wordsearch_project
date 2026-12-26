@@ -202,8 +202,8 @@ def _voter_key(voter: TemporalVoter):
 def test_public_exports_and_defaults():
     cfg = PaperIdentityConfig()
     assert cfg.same_threshold == 0.15
-    assert cfg.different_threshold == 0.35
-    assert cfg.track_ok_different_threshold == 0.50
+    assert cfg.different_threshold == 0.60
+    assert cfg.track_ok_different_threshold == 0.70
     assert cfg.min_comparable_cells == 8
     assert cfg.min_comparable_fraction == 0.25
     assert cfg.blank_fraction_veto == 0.20
@@ -341,6 +341,17 @@ def test_lost_same_with_usable_recovery_returns_to_track_and_keeps_voter():
     assert after[0] == before[0]
     assert after[1] == before[1]
     np.testing.assert_array_equal(after[2], before[2])
+
+
+@pytest.mark.parametrize("state", [TrackingState.TRACK, TrackingState.LOST])
+@pytest.mark.parametrize(
+    "conf, label", [(0.80, IdentityLabel.UNCERTAIN), (0.90, IdentityLabel.DIFFERENT)]
+)
+def test_blurred_low_confidence_read_cannot_call_the_paper_different(state, conf, label):
+    locked = np.full((8, 8), "A", dtype="<U1")
+    other = np.full((8, 8), "B", dtype="<U1")
+    decision = _lock_matrix(locked).evaluate(_obs(state, make_rec(other, conf)))
+    assert decision.label is label
 
 
 def test_lost_different_with_valid_dimensions_locks_and_resets_voter():
@@ -572,12 +583,12 @@ def test_invalid_or_malformed_recognition_is_uncertain_without_corrupting_lock()
 def test_track_ok_uses_stricter_different_threshold():
     matrix = make_matrix()
     identity = _lock_matrix(matrix, (0, False))
-    rec = make_rec(flip_cells(matrix, 26))
+    rec = make_rec(flip_cells(matrix, 42))
     track = identity.evaluate(_obs(TrackingState.TRACK, rec, validation=_ok()))
     lost = identity.evaluate(
         _obs(TrackingState.LOST, rec, validation=_fail(), tracking_valid=False)
     )
-    assert 0.35 <= track.score_a < 0.50
+    assert 0.60 <= track.score_a < 0.70
     assert track.label is IdentityLabel.UNCERTAIN
     assert lost.label is IdentityLabel.DIFFERENT
 

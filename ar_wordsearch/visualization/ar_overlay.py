@@ -60,6 +60,8 @@ class OverlayLayer:
     def __init__(self) -> None:
         self.n_redraws = 0
         self._key = None
+        self._lines_key = None
+        self._lines: Optional[np.ndarray] = None
         self._canvas: Optional[np.ndarray] = None
         self._margin = 0
 
@@ -78,7 +80,13 @@ class OverlayLayer:
         self._canvas = None
         if not strokes:
             return
-        canvas = _draw_strokes(grid, strokes)
+        # Drawing the lines is the slow part, and covered cells change far more
+        # often than words, so the complete lines are kept and only cut again.
+        lines_key = (grid.rows, grid.cols, grid.cell_size, tuple(strokes))
+        if lines_key != self._lines_key:
+            self._lines_key = lines_key
+            self._lines = _draw_strokes(grid, strokes)
+        canvas = self._lines.copy()
         if mask is not None:
             cs = grid.cell_size
             for r, c in np.argwhere(hidden):

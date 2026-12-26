@@ -41,7 +41,7 @@ from typing import Hashable, List, Optional, Sequence, Tuple
 import cv2
 import numpy as np
 
-from ar_wordsearch.grid.detection import GridDetector, GridResult
+from ar_wordsearch.grid.detection import GridDetector, GridResult, refit_bend
 from ar_wordsearch.recognition.confidence import CellReading
 from ar_wordsearch.recognition.letter_reader import LetterReader, RecognitionResult
 from ar_wordsearch.recognition.templates import LETTERS
@@ -368,6 +368,8 @@ class Tracker:
         self._validation = validation
         if on_letters:
             grid = refine_pose(self._reference, motion.grid, gray, self._optical_flow)
+            if validation.decision is ValidationDecision.OK:
+                grid = _refit_bend(grid, gray)
             self._advance_anchor(gray, grid, tracked.curr[motion.inliers])
         self._stats.of_ms += (after_flow - start) * 1000
         self._stats.motion_ms += (time.perf_counter() - after_flow) * 1000
@@ -641,6 +643,13 @@ class Tracker:
             did_recognition=self._did_recognition,
             detect_kind=self._detect_kind,
         )
+
+
+def _refit_bend(grid: GridResult, gray: np.ndarray) -> GridResult:
+    try:
+        return refit_bend(grid, gray)
+    except cv2.error:
+        return grid
 
 
 def _invalid_gray(gray) -> bool:

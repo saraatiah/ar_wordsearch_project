@@ -15,6 +15,7 @@ from ar_wordsearch.tracking.occlusion import OcclusionDetector
 from ar_wordsearch.tracking.pose_smoother import PoseSmoother
 from ar_wordsearch.video.live_loop import LiveLoop
 from ar_wordsearch.video.video_source import VideoSource
+from ar_wordsearch.visualization import ar_overlay
 from ar_wordsearch.visualization.ar_overlay import (
     WORD_COLORS,
     OverlayLayer,
@@ -114,6 +115,24 @@ def test_canvas_is_redrawn_only_when_something_changed(scene):
     layer.update(grid, strokes, hidden)
     layer.update(grid, strokes[:1], hidden)
     assert layer.n_redraws == 3
+
+
+def test_covered_cells_do_not_draw_the_lines_again(scene, monkeypatch):
+    _, _, _, grid, rec, words = scene
+    calls, draw = [], ar_overlay._draw_strokes
+    monkeypatch.setattr(ar_overlay, "_draw_strokes", lambda *a: calls.append(1) or draw(*a))
+    layer, strokes = OverlayLayer(), word_strokes(rec, words)
+    for i in range(4):
+        hidden = np.zeros((N, N), bool)
+        hidden[i, :] = True
+        layer.update(grid, strokes, hidden)
+    assert len(calls) == 1
+    # Cells covered earlier must have their line back.
+    fresh = OverlayLayer()
+    fresh.update(grid, strokes, hidden)
+    assert np.array_equal(layer._canvas, fresh._canvas)
+    layer.update(grid, strokes[:1], hidden)
+    assert len(calls) == 3
 
 
 def test_hidden_cells_get_no_line(scene):
@@ -232,6 +251,25 @@ def test_shadow_and_blur_do_not_count_as_cover(scene, reader):
     detector.reset()
     detector.update(grid, grid.warped, rec)
     assert not detector.update(grid, grid.warp_gray(cv2.blur(gray, (9, 1))), rec).any()
+
+
+def test_letters_moved_by_a_changed_bend_are_not_covered(scene, reader):
+    _, gray, _, grid, rec, _ = scene
+    detector = OcclusionDetector(reader)
+    detector.update(grid, grid.warped, rec)
+    # The top left corner of the paper bends: up to a quarter of a cell there.
+    cs, size = grid.cell_size, N * grid.cell_size
+    x, y = np.meshgrid(np.arange(size, dtype=np.float32), np.arange(size, dtype=np.float32))
+    shift = 0.25 * cs * np.clip(2 - 3 * (x + y) / size, 0, 1)
+
+    def bend(warped):
+        return cv2.remap(warped, x + shift, y + shift, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+
+    assert not detector.update(grid, bend(grid.warped), rec).any()
+    cells = [(r, c) for r in range(1, 4) for c in range(1, 4)]
+    covered = bend(grid.warp_gray(_cover(gray, grid, [(r, c) for r in range(5) for c in range(5)])))
+    hidden = detector.update(grid, covered, rec)
+    assert all(hidden[cell] for cell in cells)
 
 
 def test_wrong_pose_hides_everything(scene, reader):
